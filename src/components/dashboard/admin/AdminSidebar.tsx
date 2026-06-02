@@ -7,7 +7,7 @@ import {
   FileText,
   Building2,
   User,
-  Shield,
+  Briefcase,
 } from "lucide-react";
 import {
   Sidebar,
@@ -47,23 +47,28 @@ export default function AdminSidebar({
   orgName,
 }: AdminSidebarProps) {
   return (
-    <Sidebar className="border-r bg-white w-64">
-      <SidebarHeader className="border-b px-4 py-5">
+    <Sidebar
+      className="border-r border-[rgba(109,93,252,0.08)] bg-white w-64"
+      style={{ fontFamily: "var(--font-outfit)" }}
+    >
+      <SidebarHeader className="border-b border-[rgba(109,93,252,0.08)] px-5 py-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 shadow-lg">
-            <Shield className="w-5 h-5 text-white" />
+          <div className="w-10 h-10 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#6D5DFC] to-[#B794F4] shadow-lg shadow-[#6D5DFC]/20">
+            <Briefcase className="w-5 h-5 text-white" />
           </div>
 
           <div className="flex flex-col">
-            <span className="text-lg font-bold text-gray-900">GeoMark</span>
-            <span className="text-xs text-gray-500">Admin Portal</span>
+            <span className="text-lg font-bold text-[#111827]">GeoMark</span>
+            <span className="text-xs text-[#6B7280] font-medium">
+              Admin Portal
+            </span>
           </div>
         </div>
       </SidebarHeader>
 
       <SidebarContent className="px-3 py-4">
         <SidebarGroup>
-          <SidebarGroupLabel className="px-3 mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+          <SidebarGroupLabel className="px-3 mb-2 text-xs font-semibold text-[#6B7280] uppercase tracking-wider">
             Navigation
           </SidebarGroupLabel>
 
@@ -77,23 +82,23 @@ export default function AdminSidebar({
                     <SidebarMenuButton
                       isActive={isActive}
                       onClick={() => onViewChange(item.view)}
-                      className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 w-full
+                      className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-200 w-full
                         ${
                           isActive
-                            ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md hover:shadow-lg"
-                            : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                            ? "bg-[#6D5DFC]/10 text-[#6D5DFC] shadow-sm"
+                            : "text-[#6B7280] hover:bg-[#F5F3FF] hover:text-[#6D5DFC]"
                         }`}
                     >
                       <Icon
-                        className={`w-5 h-5 flex-shrink-0 ${isActive ? "text-white" : "text-gray-600"}`}
+                        className={`w-5 h-5 flex-shrink-0 transition-colors duration-200 ${isActive ? "text-[#6D5DFC]" : "text-[#6B7280] group-hover:text-[#6D5DFC]"}`}
                       />
                       <span
-                        className={`text-sm font-medium ${isActive ? "text-white" : ""}`}
+                        className={`text-sm font-medium ${isActive ? "font-semibold" : ""}`}
                       >
                         {item.title}
                       </span>
                       {isActive && (
-                        <div className="absolute right-0 w-1 h-8 bg-white rounded-l-full" />
+                        <div className="absolute right-0 w-1 h-6 bg-[#6D5DFC] rounded-l-full" />
                       )}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -104,22 +109,22 @@ export default function AdminSidebar({
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t p-4">
+      <SidebarFooter className="border-t border-[rgba(109,93,252,0.08)] p-4">
         <SidebarMenu>
           <SidebarMenuItem>
-            <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-md">
+            <div className="flex items-center gap-3 p-3 rounded-2xl hover:bg-[#F5F3FF] transition-colors duration-200">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#6D5DFC] to-[#B794F4] flex items-center justify-center shadow-md shadow-[#6D5DFC]/15">
                 <User className="w-5 h-5 text-white" />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-semibold text-gray-900 truncate">
+                <div className="text-sm font-semibold text-[#111827] truncate">
                   {userName}
                 </div>
-                <div className="text-xs text-gray-500 truncate">
+                <div className="text-xs text-[#6B7280] truncate">
                   Administrator
                 </div>
                 {orgName && (
-                  <div className="text-xs text-gray-400 truncate mt-0.5">
+                  <div className="text-xs text-[#B794F4] truncate mt-0.5 font-medium">
                     {orgName}
                   </div>
                 )}

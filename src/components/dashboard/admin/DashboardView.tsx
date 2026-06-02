@@ -23,7 +23,6 @@ import {
   LogOut,
   ArrowUpRight,
   ArrowDownRight,
-  AlertTriangle,
 } from "lucide-react";
 import {
   getOrganizationEmployees,
@@ -318,36 +317,27 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
     extra?: React.ReactNode;
   }) => (
     <Card
-      className="p-4 sm:p-5 hover:shadow-lg transition-all duration-200 border-l-4"
-      style={{
-        borderLeftColor: color?.includes("blue")
-          ? "#3b82f6"
-          : color?.includes("green")
-            ? "#22c55e"
-            : color?.includes("red")
-              ? "#ef4444"
-              : "#a855f7",
-      }}
+      className="p-4 sm:p-5 hover:shadow-lg transition-all duration-200 rounded-2xl border-0 shadow-sm"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
-          <p className="text-xs sm:text-sm font-medium text-gray-600 mb-2">
+          <p className="text-xs sm:text-sm font-medium text-[#6B7280] mb-2">
             {title}
           </p>
           <div className="flex items-baseline gap-2">
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111827]">
               {value}
             </h3>
             {extra}
           </div>
           {subtitle && (
-            <p className="text-xs text-gray-500 mt-2 font-medium truncate">
+            <p className="text-xs text-[#6B7280] mt-2 font-medium truncate">
               {subtitle}
             </p>
           )}
         </div>
         <div
-          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center ${color} shadow-md flex-shrink-0`}
+          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center ${color} shadow-sm flex-shrink-0`}
         >
           {icon}
         </div>
@@ -356,15 +346,15 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       <div className="max-w-[1600px] mx-auto p-3 sm:p-4 lg:p-6 space-y-4 sm:space-y-6">
         {/* Header with Logout - Mobile Responsive */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 bg-white rounded-lg sm:rounded-xl p-4 sm:p-5 shadow-sm border">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[rgba(109,93,252,0.06)]">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 truncate">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#111827] truncate">
               {orgName || "Dashboard"}
             </h1>
-            <p className="text-xs sm:text-sm text-gray-600 mt-1">
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
               Real-time attendance monitoring
             </p>
           </div>
@@ -375,7 +365,7 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
               size="sm"
               onClick={load}
               disabled={refreshing}
-              className="flex items-center gap-2 hover:bg-gray-100 h-9"
+              className="flex items-center gap-2 hover:bg-[#F5F3FF] hover:text-[#6D5DFC] hover:border-[#6D5DFC]/20 h-9 rounded-xl border-[rgba(109,93,252,0.12)] transition-all duration-200"
             >
               <RefreshCw
                 className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`}
@@ -389,57 +379,56 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
             >
               <PopoverTrigger asChild>
                 <Button
-                  variant="destructive"
+                  variant="outline"
                   size="sm"
-                  className="flex items-center gap-2 h-9"
+                  className="flex items-center gap-2 h-9 rounded-xl bg-[#6D5DFC]/5 text-[#6D5DFC] border-[#6D5DFC]/10 hover:bg-[#6D5DFC]/10 transition-all duration-200"
                   disabled={loggingOut}
                 >
                   <LogOut className="w-4 h-4" />
                   <span className="hidden sm:inline">Logout</span>
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-80 p-0" align="end">
-                <div className="bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950/30 dark:to-orange-950/30 border-b-2 border-red-200 dark:border-red-800 p-4">
+              <PopoverContent className="w-80 p-0 rounded-2xl border-[rgba(109,93,252,0.08)] shadow-xl shadow-[#6D5DFC]/5" align="end">
+                <div className="bg-gradient-to-br from-[#6D5DFC]/5 to-[#B794F4]/5 border-b border-[rgba(109,93,252,0.08)] p-4 rounded-t-2xl">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/50 flex items-center justify-center flex-shrink-0">
-                      <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
+                    <div className="w-10 h-10 rounded-2xl bg-[#6D5DFC]/10 flex items-center justify-center flex-shrink-0">
+                      <LogOut className="w-5 h-5 text-[#6D5DFC]" />
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-bold text-red-900 dark:text-red-100 mb-1">
+                      <h4 className="font-bold text-[#111827] mb-1">
                         Sign Out?
                       </h4>
-                      <p className="text-sm text-red-800 dark:text-red-200">
-                        You'll need to sign in again to access the dashboard.
+                      <p className="text-sm text-[#6B7280]">
+                        You&apos;ll need to sign in again to access the dashboard.
                       </p>
                     </div>
                   </div>
                 </div>
 
                 <div className="p-4 space-y-3">
-                  <Button
+                  <button
                     onClick={handleLogout}
                     disabled={loggingOut}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white"
-                    size="lg"
+                    className="w-full px-5 py-2.5 text-sm font-medium text-white rounded-xl bg-gradient-to-r from-[#6D5DFC] to-[#B794F4] shadow-md shadow-[#6D5DFC]/20 hover:shadow-lg hover:shadow-[#6D5DFC]/25 transition-all duration-200 disabled:opacity-60"
                   >
                     {loggingOut ? (
-                      <>
-                        <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                      <span className="flex items-center justify-center gap-2">
+                        <RefreshCw className="w-4 h-4 animate-spin" />
                         Signing out...
-                      </>
+                      </span>
                     ) : (
-                      <>
-                        <LogOut className="w-4 h-4 mr-2" />
+                      <span className="flex items-center justify-center gap-2">
+                        <LogOut className="w-4 h-4" />
                         Yes, Sign Out
-                      </>
+                      </span>
                     )}
-                  </Button>
+                  </button>
 
                   <Button
                     onClick={() => setLogoutPopoverOpen(false)}
                     disabled={loggingOut}
                     variant="outline"
-                    className="w-full"
+                    className="w-full rounded-xl border-[rgba(109,93,252,0.12)] hover:bg-[#F5F3FF]"
                     size="lg"
                   >
                     Cancel
@@ -454,10 +443,10 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
           {loading ? (
             <>
-              <Skeleton className="h-32 sm:h-36 rounded-xl" />
-              <Skeleton className="h-32 sm:h-36 rounded-xl" />
-              <Skeleton className="h-32 sm:h-36 rounded-xl" />
-              <Skeleton className="h-32 sm:h-36 rounded-xl" />
+              <Skeleton className="h-32 sm:h-36 rounded-2xl" />
+              <Skeleton className="h-32 sm:h-36 rounded-2xl" />
+              <Skeleton className="h-32 sm:h-36 rounded-2xl" />
+              <Skeleton className="h-32 sm:h-36 rounded-2xl" />
             </>
           ) : (
             <>
@@ -465,17 +454,17 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
                 title="Total Employees"
                 value={stats.totalEmployees}
                 subtitle={`Shift: ${Math.floor(orgShiftMinutes / 60)}h ${orgShiftMinutes % 60}m`}
-                color="bg-blue-100"
-                icon={<Users className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />}
+                color="bg-[#6D5DFC]/10"
+                icon={<Users className="w-6 h-6 sm:w-7 sm:h-7 text-[#6D5DFC]" />}
               />
 
               <StatCard
                 title="Present Today"
                 value={stats.presentToday}
                 subtitle="Currently Checked In"
-                color="bg-green-100"
+                color="bg-emerald-50"
                 icon={
-                  <UserCheck className="w-6 h-6 sm:w-7 sm:h-7 text-green-600" />
+                  <UserCheck className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600" />
                 }
               />
 
@@ -483,43 +472,43 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
                 title="Absent Today"
                 value={stats.absentToday}
                 subtitle="Not Checked In Yet"
-                color="bg-red-100"
-                icon={<UserX className="w-6 h-6 sm:w-7 sm:h-7 text-red-600" />}
+                color="bg-[#F8B4D9]/20"
+                icon={<UserX className="w-6 h-6 sm:w-7 sm:h-7 text-[#E879A8]" />}
               />
 
-              <Card className="p-4 sm:p-5 hover:shadow-lg transition-all duration-200 border-l-4 border-l-purple-500">
+              <Card className="p-4 sm:p-5 hover:shadow-lg transition-all duration-200 rounded-2xl border-0 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs sm:text-sm font-medium text-gray-600 mb-2">
+                    <p className="text-xs sm:text-sm font-medium text-[#6B7280] mb-2">
                       Attendance Rate
                     </p>
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111827]">
                       {stats.attendanceRate}%
                     </h3>
 
                     <div className="mt-3 sm:mt-4">
                       <Progress
                         value={stats.attendanceRate}
-                        className="h-2 sm:h-2.5 bg-gray-200"
+                        className="h-2 sm:h-2.5 bg-[#F5F3FF]"
                       />
-                      <div className="flex items-center gap-2 sm:gap-4 text-xs font-medium text-gray-600 mt-2 sm:mt-2.5 flex-wrap">
+                      <div className="flex items-center gap-2 sm:gap-4 text-xs font-medium text-[#6B7280] mt-2 sm:mt-2.5 flex-wrap">
                         <span className="flex items-center gap-1">
-                          <div className="w-2 h-2 rounded-full bg-green-500" />
+                          <div className="w-2 h-2 rounded-full bg-emerald-500" />
                           {stats.presentToday}
                         </span>
                         <span className="flex items-center gap-1">
-                          <div className="w-2 h-2 rounded-full bg-red-500" />
+                          <div className="w-2 h-2 rounded-full bg-[#E879A8]" />
                           {stats.absentToday}
                         </span>
                         <span className="flex items-center gap-1">
-                          <div className="w-2 h-2 rounded-full bg-yellow-500" />
+                          <div className="w-2 h-2 rounded-full bg-amber-500" />
                           {stats.lateToday}
                         </span>
                       </div>
                     </div>
                   </div>
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 bg-purple-100 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-md flex-shrink-0">
-                    <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7 text-purple-600" />
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#B794F4]/10 rounded-2xl flex items-center justify-center shadow-sm flex-shrink-0">
+                    <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7 text-[#B794F4]" />
                   </div>
                 </div>
               </Card>
@@ -529,12 +518,12 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
 
         {/* Recent Activity & Insights - Responsive */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-          <Card className="p-4 sm:p-6 lg:col-span-2 shadow-sm">
+          <Card className="p-4 sm:p-6 lg:col-span-2 shadow-sm rounded-2xl border-0">
             <div className="flex items-center justify-between mb-3 gap-2">
-              <h3 className="text-lg sm:text-xl font-bold text-gray-900">
+              <h3 className="text-lg sm:text-xl font-bold text-[#111827]">
                 Recent Check-ins
               </h3>
-              <span className="text-xs sm:text-sm font-semibold text-indigo-600 bg-indigo-50 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full whitespace-nowrap">
+              <span className="text-xs sm:text-sm font-semibold text-[#6D5DFC] bg-[#6D5DFC]/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full whitespace-nowrap">
                 {recentActivity.length} Active
               </span>
             </div>
@@ -569,47 +558,46 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
                   return (
                     <div
                       key={idx}
-                      className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg sm:rounded-xl border-2 border-gray-100 hover:border-indigo-200 hover:shadow-md transition-all bg-white"
-                    >
-                      <Avatar className="w-12 h-12 sm:w-14 sm:h-14 ring-2 ring-gray-100 flex-shrink-0">
-                        <div className="w-full h-full rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-lg">
+                      className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl border border-[rgba(109,93,252,0.06)] hover:border-[#6D5DFC]/15 hover:shadow-md transition-all duration-200 bg-white">
+                      <Avatar className="w-12 h-12 sm:w-14 sm:h-14 ring-2 ring-[#6D5DFC]/10 flex-shrink-0">
+                        <div className="w-full h-full rounded-full bg-gradient-to-br from-[#6D5DFC] to-[#B794F4] flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-lg">
                           {activity.userName?.charAt(0)?.toUpperCase() || "U"}
                         </div>
                       </Avatar>
 
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5">
-                          <span className="text-sm sm:text-base font-bold text-gray-900 truncate">
+                          <span className="text-sm sm:text-base font-bold text-[#111827] truncate">
                             {activity.userName}
                           </span>
-                          <span className="text-xs sm:text-sm text-gray-400 hidden sm:inline">
+                          <span className="text-xs sm:text-sm text-[#6B7280] hidden sm:inline">
                             •
                           </span>
-                          <span className="text-xs sm:text-sm text-gray-500 truncate">
+                          <span className="text-xs sm:text-sm text-[#6B7280] truncate">
                             {activity.userEmail}
                           </span>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-2">
-                          <div className="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-medium text-gray-700">
-                            <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-green-600 flex-shrink-0" />
+                          <div className="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-medium text-[#111827]">
+                            <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-600 flex-shrink-0" />
                             <span>{activity.checkInTime ?? "—"}</span>
                           </div>
 
-                          <div className="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-medium text-gray-700">
-                            <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-red-600 flex-shrink-0" />
+                          <div className="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-medium text-[#111827]">
+                            <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-[#E879A8] flex-shrink-0" />
                             <span>{activity.checkOutTime ?? "Pending"}</span>
                           </div>
 
                           {workedStr && (
-                            <span className="font-bold text-xs sm:text-sm text-indigo-700 bg-indigo-50 px-2 sm:px-3 py-0.5 sm:py-1 rounded-lg whitespace-nowrap">
+                            <span className="font-bold text-xs sm:text-sm text-[#6D5DFC] bg-[#6D5DFC]/10 px-2 sm:px-3 py-0.5 sm:py-1 rounded-xl whitespace-nowrap">
                               {workedStr}
                             </span>
                           )}
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                          <span className="text-xs text-gray-500 font-medium whitespace-nowrap">
+                          <span className="text-xs text-[#6B7280] font-medium whitespace-nowrap">
                             Shift:{" "}
                             {Math.floor(
                               (activity.shiftMinutes ?? orgShiftMinutes) / 60,
@@ -619,10 +607,10 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
 
                           {diffStr && (
                             <span
-                              className={`text-xs font-bold px-2 sm:px-3 py-0.5 sm:py-1 rounded-lg flex items-center gap-1 whitespace-nowrap ${
+                              className={`text-xs font-bold px-2 sm:px-3 py-0.5 sm:py-1 rounded-xl flex items-center gap-1 whitespace-nowrap ${
                                 activity.diffMinutes! >= 0
-                                  ? "bg-green-100 text-green-700"
-                                  : "bg-red-100 text-red-700"
+                                  ? "bg-emerald-50 text-emerald-700"
+                                  : "bg-[#F8B4D9]/20 text-[#E879A8]"
                               }`}
                             >
                               {activity.diffMinutes! >= 0 ? (
@@ -644,20 +632,20 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
                 })}
               </div>
             ) : (
-              <div className="text-center py-12 sm:py-16 bg-gray-50 rounded-xl">
-                <Clock className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 text-gray-300" />
-                <p className="text-base sm:text-lg font-semibold text-gray-600">
+              <div className="text-center py-12 sm:py-16 bg-[#FAFAFC] rounded-2xl">
+                <Clock className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 text-[#B794F4]/40" />
+                <p className="text-base sm:text-lg font-semibold text-[#111827]">
                   No check-ins yet today
                 </p>
-                <p className="text-xs sm:text-sm text-gray-500 mt-2">
+                <p className="text-xs sm:text-sm text-[#6B7280] mt-2">
                   Employee activity will appear here
                 </p>
               </div>
             )}
           </Card>
 
-          <Card className="p-4 sm:p-6 shadow-sm">
-            <h4 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
+          <Card className="p-4 sm:p-6 shadow-sm rounded-2xl border-0">
+            <h4 className="text-base sm:text-lg font-bold text-[#111827] mb-3">
               Quick Insights
             </h4>
 
@@ -665,65 +653,65 @@ export function DashboardView({ onLogout }: DashboardViewProps) {
 
             {loading ? (
               <div className="space-y-3 sm:space-y-4">
-                <Skeleton className="h-14 sm:h-16 rounded-xl" />
-                <Skeleton className="h-14 sm:h-16 rounded-xl" />
-                <Skeleton className="h-14 sm:h-16 rounded-xl" />
+                <Skeleton className="h-14 sm:h-16 rounded-2xl" />
+                <Skeleton className="h-14 sm:h-16 rounded-2xl" />
+                <Skeleton className="h-14 sm:h-16 rounded-2xl" />
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200">
+                <div className="flex items-center justify-between p-3 sm:p-4 rounded-2xl bg-[#6D5DFC]/5 border border-[rgba(109,93,252,0.06)]">
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-lg sm:rounded-xl flex items-center justify-center shadow-sm flex-shrink-0">
-                      <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-2xl flex items-center justify-center shadow-sm flex-shrink-0">
+                      <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-[#6D5DFC]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-bold text-gray-900 truncate">
+                      <div className="text-xs sm:text-sm font-bold text-[#111827] truncate">
                         Active Employees
                       </div>
-                      <div className="text-xs text-gray-600">
+                      <div className="text-xs text-[#6B7280]">
                         Total workforce
                       </div>
                     </div>
                   </div>
-                  <div className="text-xl sm:text-2xl font-bold text-blue-700 flex-shrink-0">
+                  <div className="text-xl sm:text-2xl font-bold text-[#6D5DFC] flex-shrink-0">
                     {stats.totalEmployees}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-r from-green-50 to-green-100 border border-green-200">
+                <div className="flex items-center justify-between p-3 sm:p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100/50">
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-lg sm:rounded-xl flex items-center justify-center shadow-sm flex-shrink-0">
-                      <UserCheck className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" />
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-2xl flex items-center justify-center shadow-sm flex-shrink-0">
+                      <UserCheck className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-bold text-gray-900">
+                      <div className="text-xs sm:text-sm font-bold text-[#111827]">
                         Present
                       </div>
-                      <div className="text-xs text-gray-600">
+                      <div className="text-xs text-[#6B7280]">
                         Checked in today
                       </div>
                     </div>
                   </div>
-                  <div className="text-xl sm:text-2xl font-bold text-green-700 flex-shrink-0">
+                  <div className="text-xl sm:text-2xl font-bold text-emerald-700 flex-shrink-0">
                     {stats.presentToday}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-r from-red-50 to-red-100 border border-red-200">
+                <div className="flex items-center justify-between p-3 sm:p-4 rounded-2xl bg-[#F8B4D9]/10 border border-[#F8B4D9]/15">
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-lg sm:rounded-xl flex items-center justify-center shadow-sm flex-shrink-0">
-                      <UserX className="w-5 h-5 sm:w-6 sm:h-6 text-red-600" />
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-2xl flex items-center justify-center shadow-sm flex-shrink-0">
+                      <UserX className="w-5 h-5 sm:w-6 sm:h-6 text-[#E879A8]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-bold text-gray-900">
+                      <div className="text-xs sm:text-sm font-bold text-[#111827]">
                         Absent
                       </div>
-                      <div className="text-xs text-gray-600">
+                      <div className="text-xs text-[#6B7280]">
                         Not checked in
                       </div>
                     </div>
                   </div>
-                  <div className="text-xl sm:text-2xl font-bold text-red-700 flex-shrink-0">
+                  <div className="text-xl sm:text-2xl font-bold text-[#E879A8] flex-shrink-0">
                     {stats.absentToday}
                   </div>
                 </div>

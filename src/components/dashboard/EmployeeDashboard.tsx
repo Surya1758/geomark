@@ -14,7 +14,13 @@ export default function EmployeeDashboard() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full">
+      <div
+        className="flex min-h-screen w-full"
+        style={{
+          background: "#FAFAFC",
+          fontFamily: "var(--font-outfit)",
+        }}
+      >
         <EmployeeSidebar
           currentView={currentView}
           onViewChange={setCurrentView}

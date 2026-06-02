@@ -17,7 +17,7 @@ import {
 } from "@/lib/firebase/attendance";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, LogOut, AlertCircle } from "lucide-react";
+import { RefreshCw, LogOut } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
@@ -182,15 +182,15 @@ export default function DashboardContent() {
   return (
     <>
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b border-gray-200 px-4">
-          <SidebarTrigger />
-          <div className="mx-2 h-6 border-l border-gray-200" aria-hidden />
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b border-[rgba(109,93,252,0.08)] bg-white/80 backdrop-blur-sm px-5 sticky top-0 z-10">
+          <SidebarTrigger className="text-[#6B7280] hover:text-[#6D5DFC] hover:bg-[#F5F3FF] rounded-xl transition-all duration-200" />
+          <div className="mx-2 h-5 border-l border-[rgba(109,93,252,0.12)]" aria-hidden />
           <div className="flex-1 flex items-center justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <h1 className="text-base sm:text-lg font-semibold truncate">
+              <h1 className="text-base sm:text-lg font-semibold text-[#111827] truncate">
                 Dashboard
               </h1>
-              <p className="text-xs text-muted-foreground hidden sm:block">
+              <p className="text-xs text-[#6B7280] hidden sm:block">
                 {lastUpdated
                   ? `Last updated ${new Date(lastUpdated).toLocaleTimeString()}`
                   : "Not updated yet"}
@@ -206,7 +206,7 @@ export default function DashboardContent() {
                 onClick={handleManualRefresh}
                 disabled={loading}
                 title="Refresh dashboard"
-                className="h-9 px-2 sm:px-3"
+                className="h-9 px-2 sm:px-3 text-[#6B7280] hover:text-[#6D5DFC] hover:bg-[#F5F3FF] rounded-xl"
               >
                 <RefreshCw
                   className={`w-4 h-4 ${loading ? "animate-spin" : ""}`}
@@ -220,7 +220,7 @@ export default function DashboardContent() {
                 size="sm"
                 onClick={() => setPollingEnabled((v) => !v)}
                 title="Toggle auto-refresh"
-                className="hidden md:flex h-9"
+                className="hidden md:flex h-9 rounded-xl border-[rgba(109,93,252,0.12)]"
               >
                 <span className="text-xs">
                   Auto: {pollingEnabled ? "ON" : "OFF"}
@@ -232,7 +232,7 @@ export default function DashboardContent() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setLogoutDialogOpen(true)}
-                className="h-9 px-2 sm:px-3 bg-red-50 text-red-700 border border-red-100 hover:bg-red-100 hover:text-red-800"
+                className="h-9 px-2 sm:px-3 bg-[#6D5DFC]/5 text-[#6D5DFC] border border-[#6D5DFC]/10 hover:bg-[#6D5DFC]/10 rounded-xl transition-all duration-200"
                 aria-label="Logout"
               >
                 <LogOut className="w-4 h-4" />
@@ -301,17 +301,17 @@ export default function DashboardContent() {
 
       {/* Logout Confirmation Dialog */}
       <Dialog open={logoutDialogOpen} onOpenChange={setLogoutDialogOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md rounded-2xl border-[rgba(109,93,252,0.08)] shadow-xl shadow-[#6D5DFC]/5">
           <DialogHeader>
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/50 flex items-center justify-center flex-shrink-0">
-                <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
+              <div className="w-10 h-10 rounded-2xl bg-[#6D5DFC]/10 flex items-center justify-center flex-shrink-0">
+                <LogOut className="w-5 h-5 text-[#6D5DFC]" />
               </div>
               <div className="flex-1">
-                <DialogTitle className="text-red-900 dark:text-red-100">
+                <DialogTitle className="text-[#111827]">
                   Sign Out?
                 </DialogTitle>
-                <DialogDescription className="text-red-800 dark:text-red-200 mt-1">
+                <DialogDescription className="text-[#6B7280] mt-1">
                   You will need to sign in again to access your account.
                 </DialogDescription>
               </div>
@@ -323,27 +323,27 @@ export default function DashboardContent() {
               onClick={() => setLogoutDialogOpen(false)}
               disabled={loggingOut}
               variant="outline"
-              className="w-full sm:w-auto"
+              className="w-full sm:w-auto rounded-xl border-[rgba(109,93,252,0.12)] hover:bg-[#F5F3FF]"
             >
               Cancel
             </Button>
-            <Button
+            <button
               onClick={handleLogoutConfirm}
               disabled={loggingOut}
-              className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white"
+              className="w-full sm:w-auto px-5 py-2.5 text-sm font-medium text-white rounded-xl bg-gradient-to-r from-[#6D5DFC] to-[#B794F4] shadow-md shadow-[#6D5DFC]/20 hover:shadow-lg hover:shadow-[#6D5DFC]/25 transition-all duration-200 disabled:opacity-60"
             >
               {loggingOut ? (
-                <>
-                  <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                <span className="flex items-center justify-center gap-2">
+                  <RefreshCw className="w-4 h-4 animate-spin" />
                   Signing out...
-                </>
+                </span>
               ) : (
-                <>
-                  <LogOut className="w-4 h-4 mr-2" />
+                <span className="flex items-center justify-center gap-2">
+                  <LogOut className="w-4 h-4" />
                   Yes, Sign Out
-                </>
+                </span>
               )}
-            </Button>
+            </button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
