@@ -1,115 +1,158 @@
-import { Clock, Users, BarChart3, Shield, Zap, Calendar } from "lucide-react";
-import { Button } from "@/components/ui/button";
+"use client";
 
-interface FeaturesProps {
-  onGetStarted?: () => void;
-}
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import {
+  Database,
+  CalendarDays,
+  MonitorCheck,
+  CreditCard,
+  Star,
+  UserPlus,
+} from "lucide-react";
 
-export default function Features({ onGetStarted }: FeaturesProps) {
+const features = [
+  {
+    icon: Database,
+    title: "Employee Database",
+    description:
+      "Comprehensive employee profiles with documents, history, and organizational hierarchy.",
+    color: "#6D5DFC",
+  },
+  {
+    icon: CalendarDays,
+    title: "Leave Management",
+    description:
+      "Streamlined leave requests, approvals, and balance tracking with custom policy support.",
+    color: "#B794F4",
+  },
+  {
+    icon: MonitorCheck,
+    title: "Attendance Monitoring",
+    description:
+      "GPS-verified real-time attendance with geofencing, biometric integrations, and auto-reports.",
+    color: "#6D5DFC",
+  },
+  {
+    icon: CreditCard,
+    title: "Payroll Processing",
+    description:
+      "Automated salary calculations, tax compliance, and seamless bank disbursements.",
+    color: "#F8B4D9",
+  },
+  {
+    icon: Star,
+    title: "Performance Reviews",
+    description:
+      "360° feedback, goal tracking, OKR management, and data-driven performance assessments.",
+    color: "#B794F4",
+  },
+  {
+    icon: UserPlus,
+    title: "Recruitment Tracking",
+    description:
+      "End-to-end hiring pipeline from job posting to onboarding with ATS integrations.",
+    color: "#6D5DFC",
+  },
+];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" as const },
+  },
+};
+
+export default function Features() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+
   return (
-    <>
-      <section className="py-20 px-4 md:px-6 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-16">
-            <h2 className="mb-4 text-3xl md:text-4xl font-bold">
-              Why Choose SAM App?
-            </h2>
-            <p className="text-2xl text-gray-800 max-w-2xl mx-auto">
-              Powerful features designed to make attendance management simple
-              and efficient
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-6 rounded-xl border border-gray-200 bg-gradient-to-br from-blue-50 to-white hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center mb-4">
-                <Clock className="h-6 w-6 text-blue-600" />
-              </div>
-              <h3 className="mb-2">Real-Time Tracking</h3>
-              <p className="text-gray-600">
-                Monitor employee attendance in real-time with instant check-in
-                and check-out functionality
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl border border-gray-200 bg-gradient-to-br from-purple-50 to-white hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center mb-4">
-                <BarChart3 className="h-6 w-6 text-purple-600" />
-              </div>
-              <h3 className="mb-2">Analytics Dashboard</h3>
-              <p className="text-gray-600">
-                Get detailed insights with comprehensive reports and visual
-                analytics
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl border border-gray-200 bg-gradient-to-br from-green-50 to-white hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center mb-4">
-                <Shield className="h-6 w-6 text-green-600" />
-              </div>
-              <h3 className="mb-2">Role-Based Access</h3>
-              <p className="text-gray-600">
-                Secure system with separate admin and employee portals for
-                better control
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl border border-gray-200 bg-gradient-to-br from-orange-50 to-white hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-orange-100 flex items-center justify-center mb-4">
-                <Users className="h-6 w-6 text-orange-600" />
-              </div>
-              <h3 className="mb-2">Employee Management</h3>
-              <p className="text-gray-600">
-                Easily manage employee profiles, departments, and attendance
-                records
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl border border-gray-200 bg-gradient-to-br from-pink-50 to-white hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-pink-100 flex items-center justify-center mb-4">
-                <Zap className="h-6 w-6 text-pink-600" />
-              </div>
-              <h3 className="mb-2">Quick & Easy</h3>
-              <p className="text-gray-600">
-                Simple interface that requires minimal training for both admins
-                and employees
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl border border-gray-200 bg-gradient-to-br from-indigo-50 to-white hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-indigo-100 flex items-center justify-center mb-4">
-                <Calendar className="h-6 w-6 text-indigo-600" />
-              </div>
-              <h3 className="mb-2">Leave Management</h3>
-              <p className="text-gray-600">
-                Track leave balances and manage attendance history effortlessly
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 px-4 md:px-6 bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-white mb-8 text-3xl md:text-4xl font-bold">
-            Ready to Get Started?
+    <section
+      id="features"
+      ref={ref}
+      className="py-24 sm:py-32 px-6 lg:px-8 landing-section"
+      style={{
+        background:
+          "linear-gradient(180deg, var(--landing-bg) 0%, #F5F3FF 50%, var(--landing-bg) 100%)",
+        fontFamily: "var(--font-outfit)",
+      }}
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-16 sm:mb-20"
+        >
+          <span className="inline-block text-sm font-semibold text-[#6D5DFC] tracking-wide uppercase mb-4">
+            Powerful Features
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111827] mb-6 max-w-3xl mx-auto leading-tight">
+            Everything You Need to{" "}
+            <span className="gradient-text">Manage Your Team</span>
           </h2>
-          <p className="text-2xl text-blue-100 mb-8">
-            Join organizations already using SAM App to manage their
-            attendance
+          <p className="text-lg text-[#6B7280] max-w-2xl mx-auto">
+            A comprehensive suite of tools designed for modern HR teams and
+            growing organizations.
           </p>
-          <Button
-            size="lg"
-            text-lg="true"
-            variant="secondary"
-            className="px-8"
-            onClick={onGetStarted}
-          >
-            Create Your Account
-          </Button>
-        </div>
-      </section>
-    </>
+        </motion.div>
+
+        {/* Features Grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+        >
+          {features.map((feature) => (
+            <motion.div
+              key={feature.title}
+              variants={cardVariants}
+              whileHover={{ y: -6, transition: { duration: 0.3 } }}
+              className="group relative landing-card p-8 overflow-hidden cursor-default"
+            >
+              {/* Subtle gradient highlight on hover */}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{
+                  background: `radial-gradient(circle at top right, ${feature.color}08, transparent 60%)`,
+                }}
+              />
+
+              <div className="relative z-10">
+                <div
+                  className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110"
+                  style={{
+                    background: `${feature.color}12`,
+                  }}
+                >
+                  <feature.icon
+                    className="w-5 h-5"
+                    style={{ color: feature.color }}
+                  />
+                </div>
+                <h3 className="text-lg font-bold text-[#111827] mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-sm text-[#6B7280] leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
   );
 }

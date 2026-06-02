@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { useAuth } from "@/context/AuthContext";
+import { Loader2 } from "lucide-react";
 
 export default function LoginPage() {
   const { user, loading } = useAuth();
@@ -22,20 +23,27 @@ export default function LoginPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-muted/30">
-        <div className="h-16 w-16 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      <div
+        className="flex min-h-screen items-center justify-center"
+        style={{ background: "var(--landing-bg)" }}
+      >
+        <div className="flex flex-col items-center gap-3">
+          <Loader2 className="h-8 w-8 animate-spin text-[#6D5DFC]" />
+          <span
+            className="text-sm text-[#6B7280]"
+            style={{ fontFamily: "var(--font-outfit)" }}
+          >
+            Loading...
+          </span>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-muted/30">
-      <main className="flex flex-1 items-center justify-center p-4">
-        <LoginForm
-          onBack={() => router.back()}
-          onSwitchToSignup={() => router.push("/signup")}
-        />
-      </main>
-    </div>
+    <LoginForm
+      onBack={() => router.push("/")}
+      onSwitchToSignup={() => router.push("/signup")}
+    />
   );
 }

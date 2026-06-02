@@ -73,7 +73,7 @@ export default function EmployeeSidebar({
               </div>
               <div className="flex flex-col">
                 <span className="text-base font-bold text-gray-900">
-                  SAM App
+                  GeoMark
                 </span>
                 <span className="text-xs text-gray-500">Employee Portal</span>
               </div>

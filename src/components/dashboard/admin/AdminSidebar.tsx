@@ -55,7 +55,7 @@ export default function AdminSidebar({
           </div>
 
           <div className="flex flex-col">
-            <span className="text-lg font-bold text-gray-900">SAM App</span>
+            <span className="text-lg font-bold text-gray-900">GeoMark</span>
             <span className="text-xs text-gray-500">Admin Portal</span>
           </div>
         </div>
